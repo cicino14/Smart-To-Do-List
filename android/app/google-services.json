@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "624719029367",
+    "project_id": "smart-todo-app-84ea4",
+    "storage_bucket": "smart-todo-app-84ea4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624719029367:android:900849c735c8b443a61272",
+        "android_client_info": {
+          "package_name": "com.exemple.smarttodo.smarttodoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtUM6r6oUc05gQelRt32w5WOi19PBxcGw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
