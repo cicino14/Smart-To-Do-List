@@ -67,8 +67,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
-                  // Logo + Titre
-                  const SizedBox(height: 40),
                   Icon(
                     Icons.task_alt,
                     size: 80,
@@ -92,7 +90,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                   ),
                   const SizedBox(height: 48),
 
-                  // Formulaire moderne
                   Card(
                     elevation: 12,
                     shape: RoundedRectangleBorder(
@@ -162,7 +159,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                           ),
                           const SizedBox(height: 32),
 
-                          // Email
                           _buildTextField(
                             controller: emailController,
                             label: 'Email',
@@ -171,7 +167,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                           ),
                           const SizedBox(height: 16),
 
-                          // Mot de passe
                           _buildTextField(
                             controller: passwordController,
                             label: 'Mot de passe',
@@ -180,7 +175,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
                           ),
                           const SizedBox(height: 16),
 
-                          // Confirmation (seulement inscription)
                           if (!isLogin)
                             _buildTextField(
                               controller: confirmPasswordController,
@@ -191,7 +185,6 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
 
                           const SizedBox(height: 24),
 
-                          // Bouton principal
                           SizedBox(
                             width: double.infinity,
                             height: 56,

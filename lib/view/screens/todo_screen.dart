@@ -36,7 +36,6 @@ class _TodoListScreenState extends State<TodoListScreen> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // ✅ Barre stats (ton code existant)
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -63,7 +62,6 @@ class _TodoListScreenState extends State<TodoListScreen> {
           ),
         ),
         
-        // 🔍 NOUVEAU : Recherche + Filtres
         Container(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -89,8 +87,8 @@ class _TodoListScreenState extends State<TodoListScreen> {
                 onChanged: (value) => setState(() {}),
               ),
               const SizedBox(height: 12),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+              /*SingleChildScrollView(
+                scrollDirection: Axis.vertical,
                 child: Row(
                   children: [
                     _FilterChip(
@@ -108,12 +106,31 @@ class _TodoListScreenState extends State<TodoListScreen> {
                     )),
                   ],
                 ),
+              ),*/
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.start,
+                children: [
+                  _FilterChip(
+                    label: 'Toutes',
+                    icon: Icons.all_inclusive,
+                    isSelected: _selectedCategory == null,
+                    onTap: () => setState(() => _selectedCategory = null),
+                  ),
+                  ...Category.values.map((cat) => _FilterChip(
+                    label: cat.name.toUpperCase(),
+                    icon: getCategoryIcon(cat),
+                    color: getCategoryColor(cat),
+                    isSelected: _selectedCategory == cat,
+                    onTap: () => setState(() => _selectedCategory = cat),
+                  )),
+                ],
               ),
             ],
           ),
         ),
         
-        // Liste FILTRÉE
         Expanded(
           child: StreamBuilder<List<Task>>(
             stream: firestoreService.getTasks(),
@@ -213,7 +230,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                   maxLines: 3,
                 ),
                 const SizedBox(height: 16),
-                // Priorité
+                
                 DropdownButtonFormField<Priority>(
                   value: selectedPriority,
                   decoration: const InputDecoration(labelText: 'Priorité'),
@@ -231,7 +248,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                   onChanged: (value) => setDialogState(() => selectedPriority = value!),
                 ),
                 const SizedBox(height: 16),
-                // Catégorie
+                
                 DropdownButtonFormField<Category>(
                   value: selectedCategory,
                   decoration: const InputDecoration(labelText: 'Catégorie'),
@@ -284,7 +301,6 @@ class _TodoListScreenState extends State<TodoListScreen> {
   }
 
 
-  // Ton _StatCard EXISTANT
   Widget _StatCard(String label, String value, IconData icon) {
     return Column(
       children: [
@@ -295,7 +311,6 @@ class _TodoListScreenState extends State<TodoListScreen> {
     );
   }
 
-  // NOUVEAU : FilterChip
   Widget _FilterChip({
     required String label,
     required IconData icon,
@@ -376,7 +391,6 @@ class _TaskCard extends StatelessWidget {
               color: task.isDone ? Colors.grey.shade600 : Colors.black87,
             ),
           ),
-          // ✅ UN SEUL subtitle maintenant
           
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -391,7 +405,7 @@ class _TaskCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
               ],
-              // Priorité
+              
               Row(
                 children: [
                   Icon(getPriorityIcon(task.priority), 
@@ -409,7 +423,7 @@ class _TaskCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 2),
-              // Catégorie
+              
               Row(
                 children: [
                   Icon(getCategoryIcon(task.category), 

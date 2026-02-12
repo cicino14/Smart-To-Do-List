@@ -137,7 +137,7 @@ class HomeScreen extends StatelessWidget {
             ),
             onPressed: () {
               Navigator.pop(context);
-              AuthService().signOut(); // ✅ Déconnexion
+              AuthService().signOut(); 
             },
             child: const Text('Oui, déconnexion'),
           ),
